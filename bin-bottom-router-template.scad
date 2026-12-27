@@ -4,8 +4,17 @@
 // Route all four templates in order: shallow_a, shallow_b, deep_a, deep_b.
 // With each, go around every island keeping the bushing against it, then
 // sweep everywhere else the bushing can reach, especially the grid
-// intersections.  The bit can't overcut anywhere the bushing fits.  Bit depth is set once (see the echo
-// output); the shallow templates are thicker by the difference in tip depth.
+// intersections.  The bit can't overcut anywhere the bushing fits.
+//
+// Bit depth is set once: the tip sticks out template_thickness + 5.0mm past
+// the router base (11.0mm by default; see the echo output).  Better, measure
+// a printed deep template and add 5.0mm to that.  The shallow templates are
+// thicker by the difference in tip depth, so they need no adjustment.
+//
+// Print with 0.2mm layers, including the first layer.  Thicknesses land on
+// layer boundaries, so the 0.8125mm difference prints as 0.8mm; coarser
+// layers can be off by most of a layer.
+//
 // The blank is cut to final size, held in a vise, and every template locates
 // on the same two adjacent edges.  Break the lower 0.8mm chamfer by hand.
 
